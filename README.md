@@ -1,55 +1,41 @@
-# cyber-security
-# CloudLens
+# Realtic
 
-**CloudLens** is an open-source visibility tool built for Red Teamers, penetration testers, and security professionals who need a fast, clear view into AWS cloud workloads. It aggregates configuration and service data across multiple AWS regions into a single region-wise dashboard — helping offensive security teams map cloud attack surfaces efficiently, without ever touching write permissions.
-
-Inspired by tools like [ScoutSuite](https://github.com/nccgroup/ScoutSuite) and [Prowler](https://github.com/prowler-cloud/prowler), CloudLens focuses on speed and clarity: point it at an AWS account with read-only credentials, and get a visual map of what's actually running.
+**Realtic** is a flexible cybersecurity tool with a graphical user interface built on top of **PyQt**. By combining several specialist tools into a single, integrated program, it simplifies cryptographic operations and vulnerability evaluations. The design places a high value on efficiency and simplicity, making it ideal for security enthusiasts and professionals who want to perform rapid scans and analysis without juggling multiple command-line tools.
 
 ---
 
 ## ✨ Features
 
-- **Multi-service discovery** — Surfaces active resources across:
-  - EC2 (instances, security groups, VPCs)
-  - S3 (buckets, public access settings)
-  - IAM (users, roles, policies, permissions)
-  - CloudTrail (logging status, trails)
-  - RDS (database instances, exposure)
-  - Lambda (functions, triggers, permissions)
-  - KMS (keys, key policies)
-  - AWS Config (rules, compliance status)
-  - GuardDuty (findings, detector status)
-- **Multi-region scanning** — Aggregates data across all enabled AWS regions in one pass
-- **Read-only by design** — Requires only read-only AWS credentials; CloudLens never creates, modifies, or deletes cloud resources
-- **Region-wise dashboard** — Clean, visual breakdown of what's deployed where, built for quickly mapping an attack surface
-- **Built for offensive security workflows** — Designed with red team and pentest engagement pacing in mind
+- **Unified GUI** — A single PyQt-based interface consolidating multiple security utilities, removing the need to switch between separate CLI tools
+- **Cryptographic operations** — Perform common crypto tasks (hashing, encoding/decoding, encryption/decryption) directly from the interface
+- **Vulnerability evaluation** — Run quick scans and checks to assess potential weaknesses in a target
+- **Streamlined workflow** — Designed for speed and simplicity, so results are just a few clicks away
+- **Beginner-friendly** — No command-line expertise required to get started, while still being useful for experienced practitioners
 
 ---
 
 ## 🧱 Tech Stack
 
-| Layer      | Technology                  |
-|------------|------------------------------|
-| Frontend   | React                        |
-| Backend    | Node.js                      |
-| Cloud SDK  | AWS SDK for JavaScript (v3)  |
+| Layer         | Technology   |
+|---------------|--------------|
+| Language      | Python       |
+| GUI Framework | PyQt         |
 
 ---
 
 ## ⚠️ Legal & Ethical Use
 
-CloudLens is intended **only** for use against AWS accounts and environments you own, or for which you have **explicit, documented authorization** to test (e.g. a signed penetration testing agreement or red team engagement scope). Unauthorized access to computer systems, including cloud infrastructure, is illegal in most jurisdictions.
+Realtic is intended **only** for use against systems, networks, and accounts you own, or for which you have **explicit, documented authorization** to test (e.g. a signed penetration testing agreement or authorized security assessment). Unauthorized scanning or access to computer systems is illegal in most jurisdictions.
 
-The maintainers of this project are not responsible for misuse of this tool. Always operate within the bounds of your engagement's rules of engagement (RoE) and applicable law.
+The maintainers of this project are not responsible for misuse of this tool. Always operate within the bounds of your engagement's scope and applicable law.
 
 ---
 
 ## 🔑 Prerequisites
 
-- Node.js (v18 or later recommended)
-- npm or yarn
-- An AWS account with a read-only IAM user or role, using a policy such as AWS-managed `ReadOnlyAccess` or `SecurityAudit`
-- AWS credentials configured locally (via `~/.aws/credentials`, environment variables, or an assumed role)
+- Python 3.8 or later
+- pip
+- PyQt5 (or PyQt6, depending on your setup)
 
 ---
 
@@ -57,67 +43,41 @@ The maintainers of this project are not responsible for misuse of this tool. Alw
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-org>/CloudLens.git
-cd CloudLens
+git clone https://github.com/<your-org>/Realtic.git
+cd Realtic
 
-# Install backend dependencies
-cd server
-npm install
+# (Recommended) Create a virtual environment
+python3 -m venv venv
+source venv/bin/activate   # On Windows: venv\Scripts\activate
 
-# Install frontend dependencies
-cd ../client
-npm install
+# Install dependencies
+pip install -r requirements.txt
 ```
-
----
-
-## ⚙️ Configuration
-
-Create a `.env` file in the `server` directory with your read-only AWS credentials:
-
-```env
-AWS_ACCESS_KEY_ID=your-read-only-access-key
-AWS_SECRET_ACCESS_KEY=your-read-only-secret-key
-AWS_DEFAULT_REGION=us-east-1
-```
-
-> **Tip:** Prefer scoped IAM roles or temporary credentials (via `aws sts assume-role`) over long-lived static keys wherever possible.
 
 ---
 
 ## ▶️ Usage
 
-Start the backend API server:
+Launch the application:
 
 ```bash
-cd server
-npm start
+python main.py
 ```
 
-Start the frontend dashboard:
-
-```bash
-cd client
-npm start
-```
-
-By default, the dashboard will be available at `http://localhost:3000`, with the API running on `http://localhost:5000` (configurable via `.env`).
-
-Once running, CloudLens will:
-1. Authenticate using the provided read-only credentials
-2. Enumerate enabled regions on the target account
-3. Query each supported service (EC2, S3, IAM, CloudTrail, RDS, Lambda, KMS, Config, GuardDuty) per region
-4. Render results in the region-wise dashboard for review
+Once the GUI opens, you can:
+1. Select the module you want to use (cryptographic operations or vulnerability evaluation)
+2. Enter the required input (text, file, target, etc.)
+3. Run the operation and view results directly in the interface
 
 ---
 
 ## 🗺️ Roadmap
 
-- [ ] Export findings to JSON / CSV / HTML report
-- [ ] Support for additional services (VPC, ECS, EKS, API Gateway)
-- [ ] Findings tagging and severity scoring
-- [ ] Multi-account / cross-account scan support
-- [ ] Azure and GCP visibility modules
+- [ ] Add support for additional hashing/encryption algorithms
+- [ ] Expand vulnerability scanning modules
+- [ ] Export scan results to PDF/CSV
+- [ ] Dark mode / theme customization
+- [ ] Plugin system for community-contributed modules
 
 ---
 
@@ -135,12 +95,3 @@ Contributions are welcome. Please open an issue to discuss significant changes b
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE) — see the LICENSE file for details.
-
----
-
-Acknowledgements
-
-- [ScoutSuite](https://github.com/nccgroup/ScoutSuite) by NCC Group
-- [Prowler](https://github.com/prowler-cloud/prowler)
-- [CloudSploit](https://github.com/aquasecurity/cloudsploit)
-
